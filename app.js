@@ -6,6 +6,32 @@ const state = {
   settings: { randomQuestions: true, randomAnswers: false, onlyWrong: false }
 };
 const el = id => document.getElementById(id);
+const THEME_KEY = 'quiz-theme';
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark';
+  const button = el('theme-toggle');
+  button.setAttribute('aria-pressed', String(dark));
+  button.querySelector('.theme-toggle-icon').textContent = dark ? '☀' : '☾';
+  button.querySelector('.theme-toggle-label').textContent = dark ? 'Světlý režim' : 'Tmavý režim';
+}
+
+function initTheme() {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  el('theme-toggle').onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+    applyTheme(next);
+  };
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch {}
+    if (!saved) applyTheme(event.matches ? 'dark' : 'light');
+  });
+}
+
+initTheme();
 
 async function start() {
   const [questionsResponse, chaptersResponse] = await Promise.all([
