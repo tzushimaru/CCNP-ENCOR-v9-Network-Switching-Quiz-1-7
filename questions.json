@@ -3650,10 +3650,10 @@
         "chapterNumber": 16,
         "text": "Which NETCONF operation loads all or part of a configuration to the specified datastore?",
         "options": [
-            "&lt;copy-config&gt;",
-            "&lt;get-config&gt;",
-            "&lt;get&gt;",
-            "&lt;edit-config&gt;"
+            "<copy-config>",
+            "<get-config>",
+            "<get>",
+            "<edit-config>"
         ],
         "correct": [
             3
@@ -5221,8 +5221,8 @@
         "chapterNumber": 36,
         "text": "Which command sequence correctly configures a RADIUS server for AAA authentication on a Cisco IOS device?",
         "options": [
-            "R1(config)# radius server RADIUS1<br>R1(config-radius-server)# address ipv4 10.1.1.100 auth-port 1812 acct-port 1813<br>R1(config-radius-server)# key SecretKey",
-            "R1(config)# aaa new-model<br>R1(config)# radius server 10.1.1.100 key SecretKey",
+            "R1(config)# radius server RADIUS1\nR1(config-radius-server)# address ipv4 10.1.1.100 auth-port 1812 acct-port 1813\nR1(config-radius-server)# key SecretKey",
+            "R1(config)# aaa new-model\nR1(config)# radius server 10.1.1.100 key SecretKey",
             "R1(config)# authentication radius-server 10.1.1.100 key SecretKey",
             "R1(config)# radius-server host 10.1.1.100 key SecretKey"
         ],
@@ -5387,9 +5387,9 @@
         "chapterNumber": 44,
         "text": "Refer to the exhibit. What will be the output of this Python script?",
         "options": [
-            "Device 1: router1<br>Device 2: SWITCH1<br>Device 3: firewall1",
-            "Device 0: router1<br>Device 1: SWITCH1<br>Device 2: firewall1",
-            "Device 0: ROUTER1<br>Device 1: SWITCH1<br>Device 2: FIREWALL1",
+            "Device 1: router1\nDevice 2: SWITCH1\nDevice 3: firewall1",
+            "Device 0: router1\nDevice 1: SWITCH1\nDevice 2: firewall1",
+            "Device 0: ROUTER1\nDevice 1: SWITCH1\nDevice 2: FIREWALL1",
             "Error: enumerate() does not work with lists"
         ],
         "correct": [
@@ -5407,10 +5407,10 @@
         "chapterNumber": 45,
         "text": "Which NETCONF operation retrieves only the configuration data from a device?",
         "options": [
-            "&lt;edit-config&gt;",
-            "&lt;get&gt;",
-            "&lt;copy-config&gt;",
-            "&lt;get-config&gt;"
+            "<edit-config>",
+            "<get>",
+            "<copy-config>",
+            "<get-config>"
         ],
         "correct": [
             3

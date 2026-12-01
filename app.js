@@ -6,6 +6,23 @@ const state = {
   settings: { randomQuestions: true, randomAnswers: false, onlyWrong: false }
 };
 const el = id => document.getElementById(id);
+
+// Builds an element without parsing HTML: text is always inserted as text.
+function h(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) {
+    if (value === false || value === null || value === undefined) continue;
+    if (name === 'className') node.className = value;
+    else if (name === 'text') node.textContent = value;
+    else node.setAttribute(name, value === true ? '' : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
 const THEME_KEY = 'quiz-theme';
 
 function applyTheme(theme) {
@@ -84,18 +101,24 @@ function buildStageTabs() {
     if (!existing || existing.title !== title) chapters.push({ title, modules: [] });
     chapters[chapters.length - 1].modules.push({ stage, index });
   });
-  el('stage-tabs').innerHTML = chapters.map((chapter, chapterIndex) => `
-    <section class="chapter-group" data-chapter="${chapterIndex}">
-      <button class="chapter-toggle" type="button" aria-expanded="false">
-        <span>${chapter.title}</span>
-        <small>${chapter.modules.length} částí</small>
-        <span class="chapter-chevron" aria-hidden="true">⌄</span>
-      </button>
-      <div class="module-list" hidden>
-        ${chapter.modules.map(({ stage, index }) => `<button class="stage-tab${stage.review ? ' review-stage' : ''}" data-stage="${index}" type="button">${stage.review ? 'Opakovací test' : `Část ${stage.part}`}<br><small>${stage.indexes.length} otázek</small></button>`).join('')}
-      </div>
-    </section>
-  `).join('');
+  el('stage-tabs').replaceChildren(...chapters.map((chapter, chapterIndex) =>
+    h('section', { className: 'chapter-group', 'data-chapter': chapterIndex },
+      h('button', { className: 'chapter-toggle', type: 'button', 'aria-expanded': 'false' },
+        h('span', { text: chapter.title }),
+        h('small', { text: `${chapter.modules.length} částí` }),
+        h('span', { className: 'chapter-chevron', 'aria-hidden': 'true', text: '⌄' })
+      ),
+      h('div', { className: 'module-list', hidden: true },
+        chapter.modules.map(({ stage, index }) =>
+          h('button', { className: `stage-tab${stage.review ? ' review-stage' : ''}`, 'data-stage': index, type: 'button' },
+            stage.review ? 'Opakovací test' : `Část ${stage.part}`,
+            h('br'),
+            h('small', { text: `${stage.indexes.length} otázek` })
+          )
+        )
+      )
+    )
+  ));
   document.querySelectorAll('.chapter-toggle').forEach(button => {
     button.onclick = () => toggleChapter(button.closest('.chapter-group'));
   });
@@ -176,13 +199,13 @@ function renderQuestion() {
   el('question-number').textContent = `Otázka ${question.number} (${question.chapterNumber}. z ${question.chapter})`;
       el('question-type').textContent = question.ordering ? 'Seřaďte kroky do správného pořadí' : question.matching ? 'Přiřaďte správné dvojice' : question.multi ? 'Více správných odpovědí' : question.special ? 'Původní obrazová otázka' : 'Jedna správná odpověď';
   el('question-text').textContent = question.text;
-  el('question-media').innerHTML = question.image ? `<img src="${question.image}" alt="">` : '';
+  el('question-media').replaceChildren(...(isSafeImagePath(question.image) ? [h('img', { src: question.image, alt: '' })] : []));
   const choices = (question.options || []).map((text, originalIndex) => ({ text, originalIndex }));
   if (state.settings.randomAnswers) shuffle(choices);
   const matches = (question.matching || []).map((text, originalIndex) => ({ text, originalIndex }));
   if (state.settings.randomAnswers) shuffle(matches);
   const form = el('answer-form');
-  form.innerHTML = question.ordering ? choices.map(choice => `<label class="answer-option ordering-option" data-index="${choice.originalIndex}"><span>${choice.text}</span><select name="order" aria-label="Pořadí kroku"><option value="">Pořadí</option>${choices.map((_, index) => `<option value="${index + 1}">${index + 1}</option>`).join('')}</select></label>`).join('') : question.matching ? choices.map(choice => `<label class="answer-option matching-option" data-index="${choice.originalIndex}"><span>${choice.text}</span><select name="match" aria-label="Přiřazená odpověď"><option value="">Vyberte odpověď</option>${matches.map(match => `<option value="${match.originalIndex}">${match.text}</option>`).join('')}</select></label>`).join('') : choices.length ? choices.map(choice => `<label class="answer-option"><input type="${question.multi ? 'checkbox' : 'radio'}" name="answer" value="${choice.originalIndex}"><span>${choice.text}</span></label>`).join('') : '<div class="special-note">Tato otázka je v dodaném zdroji uvedena jako obrazová/řadicí otázka bez ABCD variant.</div>';
+  form.replaceChildren(...renderAnswers(question, choices, matches));
   form.querySelectorAll('input').forEach(input => input.onchange = () => {
     if (question.multi) input.checked ? state.selected.add(Number(input.value)) : state.selected.delete(Number(input.value));
     else state.selected = new Set([Number(input.value)]);
@@ -193,6 +216,45 @@ function renderQuestion() {
   el('explanation').textContent = ''; el('explanation').hidden = true;
   el('check-button').textContent = 'Zkontrolovat';
   el('correct-count').textContent = state.correct; el('retry-count').textContent = state.retry; updateProgress();
+}
+
+// Only allow local relative image paths (no javascript:, data:, or external hosts).
+function isSafeImagePath(path) {
+  return typeof path === 'string' && /^images\/[\w./-]+\.(svg|png|jpe?g|gif|webp)$/i.test(path) && !path.includes('..');
+}
+
+function renderAnswers(question, choices, matches) {
+  if (question.ordering) {
+    return choices.map(choice =>
+      h('label', { className: 'answer-option ordering-option', 'data-index': choice.originalIndex },
+        h('span', { text: choice.text }),
+        h('select', { name: 'order', 'aria-label': 'Pořadí kroku' },
+          h('option', { value: '', text: 'Pořadí' }),
+          choices.map((_, index) => h('option', { value: index + 1, text: index + 1 }))
+        )
+      )
+    );
+  }
+  if (question.matching) {
+    return choices.map(choice =>
+      h('label', { className: 'answer-option matching-option', 'data-index': choice.originalIndex },
+        h('span', { text: choice.text }),
+        h('select', { name: 'match', 'aria-label': 'Přiřazená odpověď' },
+          h('option', { value: '', text: 'Vyberte odpověď' }),
+          matches.map(match => h('option', { value: match.originalIndex, text: match.text }))
+        )
+      )
+    );
+  }
+  if (choices.length) {
+    return choices.map(choice =>
+      h('label', { className: 'answer-option' },
+        h('input', { type: question.multi ? 'checkbox' : 'radio', name: 'answer', value: choice.originalIndex }),
+        h('span', { text: choice.text })
+      )
+    );
+  }
+  return [h('div', { className: 'special-note', text: 'Tato otázka je v dodaném zdroji uvedena jako obrazová/řadicí otázka bez ABCD variant.' })];
 }
 
 function updateProgress() {
@@ -303,6 +365,6 @@ function finishStage() {
   el('retry-errors-button').hidden = !(state.failedByStage[state.stageIndex] || []).length; saveState();
 }
 function retryErrors() { const failed = state.failedByStage[state.stageIndex] || []; if (failed.length) loadStage(state.stageIndex, failed); }
-function showOverview() { el('quiz-view').hidden = true; el('complete-view').hidden = true; el('overview-view').hidden = false; el('overview-grid').innerHTML = state.queue.map(index => { const question = state.questions[index]; return `<button class="overview-item ${state.status.get(String(question.number)) || ''}" type="button">${question.number}</button>`; }).join(''); }
+function showOverview() { el('quiz-view').hidden = true; el('complete-view').hidden = true; el('overview-view').hidden = false; el('overview-grid').replaceChildren(...state.queue.map(index => { const question = state.questions[index]; return h('button', { className: `overview-item ${state.status.get(String(question.number)) || ''}`.trim(), type: 'button', text: question.number }); })); }
 function closeOverview() { el('overview-view').hidden = true; el('quiz-view').hidden = false; }
-start().catch(error => { document.body.innerHTML = `<main class="app-shell"><h1>Data se nepodařilo načíst.</h1><p>${error.message}</p></main>`; });
+start().catch(error => { document.body.replaceChildren(h('main', { className: 'app-shell' }, h('h1', { text: 'Data se nepodařilo načíst.' }), h('p', { text: error.message }))); });

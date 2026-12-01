@@ -344,6 +344,11 @@ h2 {
     background: var(--hover);
 }
 
+.answer-option span,
+.answer-option option {
+    white-space: pre-line;
+}
+
 .answer-option input {
     margin-top: 4px;
     accent-color: var(--green);
