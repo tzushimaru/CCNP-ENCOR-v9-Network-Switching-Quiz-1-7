@@ -8,4 +8,3 @@ docker-compose.yml
 *.tmp
 .env
 .env.example
-Caddyfile

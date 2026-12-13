@@ -1,25 +1,20 @@
 services:
   kviz:
     build: .
-    # Not published to the host; only Caddy reaches it over the internal network.
+    # Not published to the host: the only way in is through the Pangolin tunnel.
     expose:
       - "80"
     restart: unless-stopped
 
-  caddy:
-    image: caddy:2.8-alpine
+  # Newt opens an outbound WireGuard tunnel to the Pangolin server, which
+  # terminates HTTPS (Let's Encrypt) on its domain and enforces authentication
+  # before proxying to kviz:80. No inbound port is opened on this host.
+  newt:
+    image: fosrl/newt:latest
     depends_on:
       - kviz
-    ports:
-      - "8080:8080"
     environment:
-      SERVER_IP: ${SERVER_IP:?Set SERVER_IP in .env}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      PANGOLIN_ENDPOINT: ${PANGOLIN_ENDPOINT:?Set PANGOLIN_ENDPOINT in .env}
+      NEWT_ID: ${NEWT_ID:?Set NEWT_ID in .env}
+      NEWT_SECRET: ${NEWT_SECRET:?Set NEWT_SECRET in .env}
     restart: unless-stopped
-
-volumes:
-  caddy_data:
-  caddy_config:
