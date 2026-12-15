@@ -5529,6 +5529,26 @@
         "number": 268,
         "chapter": "Final Exam",
         "chapterNumber": 51,
+        "text": "Refer to the exhibit. A network engineer is configuring a GRE tunnel between two sites. Based on the configuration, what is missing or incorrect?",
+        "options": [
+            "The tunnel mode GRE IP command is missing on both routers",
+            "The tunnel interface IP addresses must be on the same subnet as the physical interfaces",
+            "The tunnel destination on R2 should be 203.0.113.2",
+            "The tunnel destination configured on R1 does not match the tunnel source IP address of R2"
+        ],
+        "correct": [
+            3
+        ],
+        "multi": false,
+        "special": false,
+        "image": "images/questions/final-exam-51.svg",
+        "table": [],
+        "explanation": "Topic 17.8.2 For a GRE tunnel to establish a successful line protocol state (\"up\"), the configuration must be symmetrical: the tunnel destination address on one router must match the reachable IP address used as the tunnel source on the remote peer. The other options are incorrect because: the tunnel mode gre ip command is the default mode and is not necessary to configure; tunnel interface IP addresses are typically assigned from a different subnet than the physical interfaces to avoid routing conflicts."
+    },
+    {
+        "number": 269,
+        "chapter": "Final Exam",
+        "chapterNumber": 52,
         "text": "Which two statements correctly describe Type 1 and Type 2 hypervisors? (Choose two.)",
         "options": [
             "Type 1 hypervisors run directly on hardware without a host operating system",
@@ -5548,9 +5568,9 @@
         "explanation": "Topic 17.2.2 A Type 1 hypervisor (also called bare-metal) is installed directly on the physical server hardware instead of a host operating system, acting as a lightweight OS to manage virtual machines and allocate physical resources. VMware ESXi is a prominent example of a Type 1 hypervisor. Type 2 hypervisors (hosted) differ because they run as software applications on top of a conventional host operating system. Because Type 1 hypervisors have direct access to hardware without the overhead of a host OS, they provide significantly better performance and efficiency for enterprise workloads."
     },
     {
-        "number": 269,
+        "number": 270,
         "chapter": "Final Exam",
-        "chapterNumber": 52,
+        "chapterNumber": 53,
         "text": "Refer to the exhibit. A network engineer is implementing MST (Multiple Spanning Tree). What is the result of this configuration? (Choose four.)",
         "options": [
             "The configuration requires matching name and revision on all MST switches",
@@ -5567,14 +5587,14 @@
         ],
         "multi": true,
         "special": false,
-        "image": "images/questions/final-exam-52.svg",
+        "image": "images/questions/final-exam-53.svg",
         "table": [],
         "explanation": ""
     },
     {
-        "number": 270,
+        "number": 271,
         "chapter": "Final Exam",
-        "chapterNumber": 53,
+        "chapterNumber": 54,
         "text": "A network engineer is configuring eBGP between a company's edge router (AS 65001) and an ISP router (AS 65002). Which three configuration elements should the engineer verify? (Choose three.)",
         "options": [
             "The BGP router ID is configured to match the ISP router's BGP router ID",
@@ -5596,9 +5616,9 @@
         "explanation": "Topic 11.2.1, 11.4.1 and 11.7.1 For an eBGP session to establish successfully, the routers must first be able to complete a TCP three-way handshake using port 179; any security device or ACL blocking this port will prevent the session from starting. The engineer must also explicitly define the neighbor using the neighbor remote-as command, ensuring the AS number matches the peer's actual AS (65002), or the session will be terminated. Finally, by default, eBGP neighbors must be directly connected; if they are peering via non-directly connected interfaces (like loopbacks), the eBGP multihop setting must be enabled to allow the TTL check to pass."
     },
     {
-        "number": 271,
+        "number": 272,
         "chapter": "Final Exam",
-        "chapterNumber": 54,
+        "chapterNumber": 55,
         "text": "Which three options are valid components of a Cisco IP SLA operation? (Choose three.)",
         "options": [
             "OSPF operation to measure SPF calculation time",
@@ -5620,9 +5640,9 @@
         "explanation": ""
     },
     {
-        "number": 272,
+        "number": 273,
         "chapter": "Final Exam",
-        "chapterNumber": 55,
+        "chapterNumber": 56,
         "text": "A network engineer needs to create an automated response when an interface goes down. Which Cisco IOS feature should be used?",
         "options": [
             "Syslog server with alerting",
@@ -5640,9 +5660,9 @@
         "explanation": "Topic 19.10.1 Cisco IOS EEM is a powerful subsystem designed specifically to automate tasks and customize device behavior by responding to real-time events. It uses event detectors (such as a syslog pattern matching an interface state change) to trigger an action list, which can include executing CLI commands (like no shutdown), sending emails, or generating SNMP traps locally on the device. While features like Syslog and SNMP traps provide notifications to external servers, EEM is the primary tool for taking local automated action based on those events."
     },
     {
-        "number": 273,
+        "number": 274,
         "chapter": "Final Exam",
-        "chapterNumber": 56,
+        "chapterNumber": 57,
         "text": "Refer to the exhibit. What is the effect of this ACL when applied outbound on interface GigabitEthernet0/1? (Choose four.)",
         "options": [
             "Return traffic for HTTP sessions will be permitted",
@@ -5659,14 +5679,14 @@
         ],
         "multi": true,
         "special": false,
-        "image": "images/questions/final-exam-56.svg",
+        "image": "images/questions/final-exam-57.svg",
         "table": [],
         "explanation": "Topic 14.7.1"
     },
     {
-        "number": 274,
+        "number": 275,
         "chapter": "Final Exam",
-        "chapterNumber": 57,
+        "chapterNumber": 58,
         "text": "A network administrator needs to ensure that only encrypted management protocols are used to access network devices. Which two protocols should be permitted? (Choose two.)",
         "options": [
             "HTTPS on port 443",
@@ -5686,9 +5706,9 @@
         "explanation": ""
     },
     {
-        "number": 275,
+        "number": 276,
         "chapter": "Final Exam",
-        "chapterNumber": 58,
+        "chapterNumber": 59,
         "text": "Which statement correctly describes MACsec (Media Access Control Security)?",
         "options": [
             "MACsec provides Layer 2 hop-by-hop encryption on LAN links",
@@ -5706,9 +5726,9 @@
         "explanation": "Topic 15.14.0 MACsec (IEEE 802.1AE) is a standards-based security technology that provides data confidentiality and integrity by performing Layer 2 hop-by-hop encryption on wired LAN links. This means it encrypts the entire Ethernet frame between two directly connected devices. It is implemented using the 802.1X Extensible Authentication Protocol (EAP) framework to manage session keys through the MACsec Key Agreement (MKA) protocol, rather than replacing it. Unlike Layer 3 solutions like IPsec, which encrypt the packet payload for transport across multiple network hops, MACsec is specifically designed for point-to-point protection at the data link layer."
     },
     {
-        "number": 276,
+        "number": 277,
         "chapter": "Final Exam",
-        "chapterNumber": 59,
+        "chapterNumber": 60,
         "text": "Which two statements about YANG data models are correct? (Choose two.)",
         "options": [
             "YANG defines the structure of configuration and operational data",
@@ -5728,9 +5748,9 @@
         "explanation": ""
     },
     {
-        "number": 277,
+        "number": 278,
         "chapter": "Final Exam",
-        "chapterNumber": 60,
+        "chapterNumber": 61,
         "text": "Which REST API response code indicates that the request was successful and a new resource was created?",
         "options": [
             "201 Created",
@@ -5748,9 +5768,9 @@
         "explanation": ""
     },
     {
-        "number": 278,
+        "number": 279,
         "chapter": "Final Exam",
-        "chapterNumber": 61,
+        "chapterNumber": 62,
         "text": "Refer to the exhibit. A network engineer is reviewing the enterprise campus design. Which three statements accurately describe this topology? (Choose three.)",
         "options": [
             "The core layer should provide the highest switching speeds",
@@ -5766,14 +5786,14 @@
         ],
         "multi": true,
         "special": false,
-        "image": "images/questions/final-exam-61.svg",
+        "image": "images/questions/final-exam-62.svg",
         "table": [],
         "explanation": ""
     },
     {
-        "number": 279,
+        "number": 280,
         "chapter": "Final Exam",
-        "chapterNumber": 62,
+        "chapterNumber": 63,
         "text": "Which two OSPF network types require manual neighbor configuration? (Choose two.)",
         "options": [
             "Point-to-point",
@@ -5789,26 +5809,6 @@
         "multi": true,
         "special": false,
         "image": "",
-        "table": [],
-        "explanation": ""
-    },
-    {
-        "number": 280,
-        "chapter": "Final Exam",
-        "chapterNumber": 63,
-        "text": "Refer to the exhibit. A network engineer is configuring a GRE tunnel between two sites. Based on the configuration, what is missing or incorrect?",
-        "options": [
-            "The tunnel mode GRE IP command is missing on both routers",
-            "The tunnel interface IP addresses must be on the same subnet as the physical interfaces",
-            "The tunnel destination on R2 should be 203.0.113.2",
-            "The tunnel destination configured on R1 does not match the tunnel source IP address of R2"
-        ],
-        "correct": [
-            3
-        ],
-        "multi": false,
-        "special": false,
-        "image": "images/questions/final-exam-63.svg",
         "table": [],
         "explanation": ""
     }
