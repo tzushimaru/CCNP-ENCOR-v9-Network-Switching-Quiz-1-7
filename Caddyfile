@@ -1,0 +1,23 @@
+# HTTPS reverse proxy in front of the nginx quiz container.
+# Served only on https://SERVER_IP:8080 with a self-signed certificate from
+# Caddy's internal CA (renewed automatically). Browsers will show a warning
+# unless Caddy's root certificate is trusted on the client:
+#   docker compose cp caddy:/data/caddy/pki/authorities/local/root.crt .
+# Set SERVER_IP in .env.
+{
+	# Only port 8080 is used: no HTTP listener, no HTTP->HTTPS redirect.
+	auto_https disable_redirects
+	# Browsers send no SNI when connecting to an IP address; without this
+	# Caddy would not know which certificate to present.
+	default_sni {$SERVER_IP}
+}
+
+{$SERVER_IP}:8080 {
+	tls internal
+
+	encode zstd gzip
+
+	header -Server
+
+	reverse_proxy kviz:80
+}
